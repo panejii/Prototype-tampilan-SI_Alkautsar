@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjid Jogokariyan Yogyakarta</title>
+    <!-- Menghubungkan ke Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGASI BAR (HEADER) -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Logo Desktop -->
+            <div class="navbar-logo">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Masjid">
+            </div>
+            
+            <!-- Link Navigasi Desktop -->
+            <nav class="navbar-links">
+                <a href="#" class="nav-item active">Home</a>
+                <a href="#" class="nav-item">Profile</a>
+                <a href="#" class="nav-item">Manajemen Masjid</a>
+                <a href="#" class="nav-item dropdown">Artikel<span class="arrow">▼</span></a>
+                <a href="#" class="nav-item dropdown">Program <span class="arrow">▼</span></a>
+                <a href="#" class="nav-item">Daftar Kontak</a>
+            </nav>
+            
+            <!-- MENU MOBILE (Hanya Tampil di Bawah 768px) -->
+            <div class="mobile-menu-toggle">
+                <!-- Gunakan ikon yang sesuai untuk setiap menu -->
+                <a href="#" class="mobile-menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="mobile-menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="mobile-menu-item">
+                    <i class="fas fa-mosque"></i>
+                    <span>Program</span>
+                </a>
+                <a href="#" class="mobile-menu-item">
+                    <i class="fas fa-feather-alt"></i>
+                    <span>Artikel</span>
+                </a>
+                <a href="#" class="mobile-menu-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Kontak</span>
+                </a>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div> 
+        <div class="hero-content">
+            <h1 class="hero-title">MASJID PAK LUKMAN</h1>
+            <p class="hero-tagline">~ Dari Masjid Membangun Ummat ~</p>
+        </div>
+    </section>
+
+    <!-- PROGRAM SECTION (Bagian Putih dengan Kartu) -->
+    <section class="program-section">
+        <div class="program-container">
+            
+            <!-- Kartu 1: Tentang Kami -->
+            <div class="program-card">
+                <div class="card-icon"><i class="fas fa-mosque"></i></div>
+                <h3>Tentang Kami</h3>
+                <p>SIAPA KITE? TODAK, SIAPA KITE? TODAK, SIAPA KITE? TODAK, TODAKKKK LANGGARRR</p>
+            </div>
+            
+            <!-- Kartu 2: Manajemen Masjid -->
+            <div class="program-card">
+                <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+                <h3>Manajemen Masjid</h3>
+                <p>test 1 test 2 test 3</p>
+            </div>
+            
+            <!-- Kartu 3: Support -->
+            <div class="program-card">
+                <div class="card-icon"><i class="fas fa-hands-helping"></i></div>
+                <h3>Support</h3>
+                <p>testtttttttttttttttttt</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="suffah-section-wrapper">
+        <div class="suffah-section">
+            <div class="suffah-content">
+                <h2 class="suffah-title">Suffah Masjid</h2>
+                <p class="suffah-description">
+                    Tempat menginap tamu masjid syar'i di kompleks Masjid Jogokariyan dengan fasilitas yang cukup memadai, kamu bisa menikmati pemandangan Jogja dari lantai 3 Masjid Jogokariyan.
+                </p>
+                <button class="suffah-button">Info Pemesanan</button>
+            </div>
+            
+            <button class="slider-control prev" onclick="changeSlide(-1)"> 
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <button class="slider-control next" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="slide" data-index="0" style="display: none;"></div> 
+        <div class="slide" data-index="1" style="display: none;"></div>
+        <div class="slide" data-index="2" style="display: none;"></div>
+        
+    </section>
+
+    <script src="suffah-slider.js"></script> 
+    
+</body>
+</html>

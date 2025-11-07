@@ -1,0 +1,447 @@
+/* --- RESET DASAR & FONT --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Asumsi menggunakan font yang mudah dibaca, Anda bisa ganti dengan font spesifik */
+body {
+    background: linear-gradient(to bottom,#fff 0%,#f0f0f0 100%);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* --- NAVIGASI BAR (HEADER) STYLES - DESKTOP DEFAULT --- */
+.navbar {
+    /* Posisi Absolute agar berada di atas Hero Section */
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10; /* Pastikan di atas elemen lain */
+    padding: 15px 40px; /* Padding samping dan atas/bawah */
+    background-color: white; 
+    
+    /* Tambahkan transition untuk transisi yang lebih mulus saat berubah */
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between; /* Memisahkan logo dan links */
+    align-items: center;
+    max-width: 1200px; /* Lebar maksimal konten navbar */
+    margin: 0 auto; /* Tengah secara horizontal */
+}
+
+.navbar-logo img {
+    height: 50px; /* Sesuaikan ukuran logo */
+    /* Karena navbar di desktop putih, kita hapus filter invert(1) yang membuat logo putih */
+    filter: none; 
+}
+
+.navbar-links {
+    /* Hanya tampil di desktop */
+    display: flex; 
+    gap: 50px; /* Jarak antar link */
+}
+
+/* Tombol Menu Mobile yang Tersembunyi di Desktop */
+.mobile-menu-toggle {
+    display: none; 
+}
+
+.nav-item {
+    color: #270d4f; /* Warna teks */
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: #ffd700; /* Warna highlight */
+}
+
+.nav-item.dropdown .arrow {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* --- HERO SECTION STYLES --- */
+.hero-section {
+    background-image: url('bg-1.jpg'); 
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh; 
+    
+    /* Tambahkan padding-top untuk memastikan konten tidak tertutup navbar atas */
+    padding-top: 80px; 
+    padding-bottom: 150px;
+    
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2; 
+    color: white;
+    padding-bottom: 75px;
+}
+
+.hero-title {
+    font-size: 4.5em; 
+    font-weight: 500; 
+    margin-bottom: 10px;
+    text-shadow: 
+        -2px -2px 0 #fff,  
+        2px -2px 0 #fff,
+        -2px 2px 0 #fff,
+        2px 2px 0 #fff,
+        0 0 15px rgba(0,0,0,0.5); 
+    line-height: 1.2;
+}
+
+.hero-tagline {
+    font-size: 1.8em; 
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* --- PROGRAM SECTION STYLES (Kartu Putih) --- */
+/* --- PROGRAM SECTION STYLES (Kartu Putih) --- */
+.program-section {
+    
+    /* PENTING 1: Kembalikan background image ke program-section */
+    background-image: url('bg-2.jpg'); 
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent; 
+    
+    padding: 30px 0; 
+    
+    /* PENTING 2: MARGIN HORIZONTAL DIHAPUS agar mengisi penuh */
+    margin-top: -20px; /* Pertahankan overlap untuk kartu putih */
+    margin-left: 0; 
+    margin-right: 0;
+    
+    position: relative; 
+    z-index: 5; 
+}
+
+.program-container {
+    max-width: 100%;
+    
+    margin: 0 auto;
+    display: flex; 
+    justify-content: space-around;
+    gap: 10px;
+    padding: 0 40px; 
+}
+
+
+/* --- STYLES KARTU --- */
+.program-card {
+    background-color: white;
+    border-radius: 20px;
+    margin-top: -100px;
+    padding-top: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    text-align: center;
+    flex: 1; 
+    max-width: 350px;
+}
+
+.card-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border: 1px solid #ccc; 
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    color: #000; 
+}
+
+.program-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.program-card p {
+    color: #555;
+    line-height: 1.5;
+}
+
+/* --- KONTEN DI BAWAH --- */
+.content-below {
+    min-height: 500px;
+    background-color: white; 
+    padding: 20px;
+}
+
+/* --- SUFFAH MASJID SECTION (SLIDER) --- */
+.suffah-section-wrapper {
+    /* Hanya wadah untuk menahan slider-control dan slide */
+    position: relative;
+    overflow: hidden; /* Penting untuk menyembunyikan slide tambahan */
+}
+
+.suffah-section {
+    position: relative;
+    height: 60vh; /* Sesuaikan tinggi sesuai kebutuhan */
+    min-height: 400px;
+    display: flex;
+    align-items: center; /* Untuk menengahkan konten secara vertikal */
+    justify-content: center; /* Untuk menengahkan konten secara horizontal */
+    text-align: center;
+    color: white;
+    transition: background-image 0.5s ease-in-out; /* Transisi untuk background */
+    /* Background default (akan diganti oleh JS) */
+    background: #333; 
+}
+
+/* Overlay untuk membuat teks lebih mudah dibaca */
+.suffah-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Overlay gelap 40% */
+}
+
+.suffah-content {
+    position: relative; /* Pastikan konten ada di atas overlay */
+    z-index: 2; 
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.suffah-title {
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.suffah-description {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.suffah-button {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 25px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.suffah-button:hover {
+    background-color: white;
+    color: #333;
+}
+
+/* --- Slider Controls (Panah) --- */
+.slider-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.3); /* Latar belakang panah semi-transparan */
+    color: white;   
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.5em;
+    height: 100%; /* Membuat area klik lebih besar secara vertikal */
+    width: 60px;
+    opacity: 0.8;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.slider-control:hover {
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 1;
+}
+
+.slider-control.prev {
+    left: 0;
+    border-radius: 0 5px 5px 0;
+}
+
+.slider-control.next {
+    right: 0;
+    border-radius: 5px 0 0 5px;
+}
+
+/* --- MEDIA QUERIES (RESPONSIF MOBILE) --- */
+@media (max-width: 768px) {
+    /* 1. PERUBAHAN NAVIGASI KE BAWAH (MOBILE NAV) */
+    .navbar {
+        position: fixed; /* Membuat navbar tetap di layar saat scroll */
+        bottom: 0;       /* Menempatkan di bagian bawah */
+        top: auto;       /* Membatalkan properti top: 0 */
+        padding: 0;      /* Hapus padding agar mengisi penuh */
+        height: 60px;    /* Tinggi tetap untuk mobile nav */
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.1); /* Bayangan di atas untuk pemisah */
+        background-color: white; /* Pastikan latar belakang tetap putih */
+    }
+
+    .navbar-container {
+        max-width: 100%;
+        padding: 0 10px;
+        height: 100%;
+    }
+    
+    /* Sembunyikan Logo di Mobile (Opsional) atau perkecil */
+    .navbar-logo {
+        display: none;
+    }
+
+    /* Sembunyikan link navigasi desktop */
+    .navbar-links {
+        display: none; 
+    }
+
+    /* 2. TAMPILKAN MENU MOBILE BARU (MENGGANTIKAN NAVBAR-LINKS) */
+    .mobile-menu-toggle {
+        display: flex; /* Tampilkan menu mobile */
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+    }
+
+    .mobile-menu-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: #555; /* Warna ikon dan teks */
+        font-size: 10px;
+        padding: 5px;
+        transition: color 0.2s;
+    }
+    
+    .mobile-menu-item i {
+        font-size: 20px; /* Ukuran ikon */
+        margin-bottom: 3px;
+    }
+    
+    .mobile-menu-item:hover, .mobile-menu-item.active {
+        color: #ffd700;
+    }
+    
+    /* 3. PENYESUAIAN PADA KONTEN UTAMA */
+    /* Tambahkan margin bawah pada body/konten agar tidak tertutup navbar fixed di bawah */
+    body {
+        padding-bottom: 60px; /* Sebesar tinggi navbar mobile */
+    }
+
+    .hero-title {
+        font-size: 2em;
+    }
+
+    .hero-tagline {
+        font-size: 1.1em;
+    }
+    
+    /* Atur ulang posisi kartu program */
+    .program-section {
+        flex-direction: row;
+        gap: 5px;
+        /* margin-top: -30px; Naikkan lebih tinggi */
+        /* margin-left: 0.5%;
+        margin-right: 0.5%; */
+        padding: 0 5px; /* Perkecil padding internal */
+    }
+    
+    .program-container {
+        flex-direction: row; /* Kartu disusun vertikal di mobile */
+        gap: 20px;
+        padding: 0 15px;
+    }
+    
+    .program-card {
+        min-width: 30%;
+        flex-shrink: 0;
+        padding: 15px 5px;
+    }
+
+    .program-card h3 {
+        margin-bottom: 10px;
+        font-size: 1em;
+        font-weight: bold;
+    }
+
+    .program-card p {
+        color: #555;
+        line-height: 1.5;
+        font-size:75%;
+    }
+
+    .card-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 20px;
+        border: 1px solid #ccc; 
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 36px;
+        color: #000; 
+    }
+
+    .hero-section{
+        height: 80vh;
+        padding-bottom: 15vh;
+
+    }
+
+    .hero-title {
+        font-size: 5em; 
+        font-weight: 500; 
+        margin-bottom: 10px;
+        text-shadow: 
+            -2px -2px 0 #fff,  
+            2px -2px 0 #fff,
+            -2px 2px 0 #fff,
+            2px 2px 0 #fff,
+            0 0 15px rgba(0,0,0,0.5); 
+        line-height: 1.2;
+    }
+
+    .hero-tagline {
+        font-size: 1.8em; 
+        font-style: italic;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+}
